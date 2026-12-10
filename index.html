@@ -138,11 +138,63 @@
             .birthday-modal__dialog { padding: 30px 22px 22px; }
             .birthday-modal__dialog #birthdayModalMessage { font-size: 13px; }
         }
+    
+/* Shared two-page navigation */
+.site-menu-toggle {
+  position: fixed; top: 22px; right: 22px; z-index: 10002;
+  width: 50px; height: 50px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid rgba(226, 205, 255, .72); border-radius: 15px;
+  background: rgba(24, 12, 48, .72); color: #fff;
+  box-shadow: 0 0 20px rgba(174, 119, 244, .35);
+  backdrop-filter: blur(10px); cursor: pointer;
+}
+.site-menu-toggle span { display: block; width: 21px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, opacity .2s; }
+.site-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.site-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.site-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.site-menu-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(7, 3, 20, .58); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.site-menu-overlay.is-open { opacity: 1; visibility: visible; }
+.site-menu-drawer {
+  position: fixed; z-index: 10001; top: 0; right: 0; width: min(340px, 86vw); height: 100dvh;
+  padding: 100px 28px 30px; background: linear-gradient(155deg, #24113f, #100a29 78%);
+  border-left: 1px solid rgba(218, 190, 255, .35); box-shadow: -18px 0 50px rgba(0,0,0,.35);
+  transform: translateX(105%); transition: transform .32s cubic-bezier(.2,.8,.2,1); visibility: hidden;
+}
+.site-menu-drawer.is-open { transform: translateX(0); visibility: visible; }
+.site-menu-heading { margin: 0 0 28px; color: #e9d7ff; font: 700 28px 'Dancing Script', cursive; text-shadow: 0 0 14px #a66be8; }
+.site-menu-links { display: grid; gap: 13px; }
+.site-menu-links a {
+  display: flex; align-items: center; gap: 13px; padding: 16px 17px; border-radius: 14px;
+  color: #f8efff; text-decoration: none; font: 500 14px Poppins, sans-serif;
+  border: 1px solid rgba(216, 188, 255, .22); background: rgba(190, 145, 245, .08);
+  transition: background .2s, transform .2s, border-color .2s;
+}
+.site-menu-links a:hover, .site-menu-links a[aria-current="page"] { background: rgba(183, 138, 243, .2); border-color: rgba(216, 188, 255, .65); transform: translateX(-3px); }
+.site-menu-links a i { width: 18px; color: #d5b2ff; text-align: center; }
+.site-menu-hint { margin-top: 28px; color: rgba(235, 220, 255, .58); font: 11px/1.7 Poppins, sans-serif; }
+body.site-menu-open { overflow: hidden; }
+@media (max-width: 600px) { .site-menu-toggle { top: 14px; right: 14px; width: 46px; height: 46px; } }
+
     </style>
 
 </head>
 
 <body>
+
+  <button class="site-menu-toggle" id="siteMenuToggle" type="button" aria-label="Open navigation menu" aria-controls="siteMenuDrawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="site-menu-overlay" id="siteMenuOverlay"></div>
+  <nav class="site-menu-drawer" id="siteMenuDrawer" aria-label="Page navigation" aria-hidden="true">
+    <h2 class="site-menu-heading">Explore</h2>
+    <div class="site-menu-links">
+      <a href="Birthday.html" aria-current="page"><i class="fa-solid fa-cake-candles"></i><span>Birthday</span></a>
+      <a href="reminder-of-love.html"><i class="fa-solid fa-heart"></i><span>reminder of love</span></a>
+    </div>
+    <p class="site-menu-hint">A little space for two special pages.</p>
+  </nav>
+
     <div id="wrapper">
         <div class="flag__birthday">
             <img src="./images/1.png" alt="" width="350" class="flag__left">
@@ -258,7 +310,7 @@
                 <p id="birthdayModalMessage">
                     Happy birthday 🥳🎂🥳 Sara, the day you came into my life I was not really very attached to you, but day by day you became close to my heart. And now you truly mean a lot to me. I wish I could remove some of the pain from your life when you are lying alone, and you're always welcome 🤗 You can talk anytime you want, especially about things you can't say to others. May all your dreams come true this year. I wish you a very happy birthday. And I want you to know that I'm always at your side whenever you need me. I'll always be there, even in times of hardness or comfort. Just know that you have a strong shoulder that you can rely on even if you can't reach it because you are very short 😜. Congratulations on reaching the young age of 19 years old. Just know you are still younger in my eyes, child.😁 Take care of your health, food and drinks. Even if you don't just know that, I won't leave you alone unless you do, because you mean the world to me. Thanks for being by my side at times of need. Just know that you being by my side, even if not physically, means a lot to me. Truly, I wish you the best and may you find happiness even if it's not between my hands. Know that I'll always fight for you, even if it means the death of me. Until I have you between my hands and make sure you are well and safe, I won't rest, and I'll keep working till my last breath to make sure that we wind up with each other.
                     <br>
-                    I really do love you from the bottom of my heart and feel a lot of comfort just by glancing at your eyes. I really adore you, you and only you. I promise to remain yours and only yours until the end of my breath, And know that I won't leave you alone In Shaa Allah
+                    I really do love you from the bottom of my heart and feel a lot of comfort just by glancing at your eyes. I really adore you, you and only you. I promise to remain yours and only yours until the end of my breath, And know that I want to leave you alone In Shaa Allah
                     <br>
                     i love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love lovelove love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love  love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love  love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love  love love love love love love love  love love love  love love love love love  love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love  love love love love love love love love  love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love love  love love love love love love love love love love love love love love love love love love love ove love love love love love love love love love love love love love love love love love love love love love you.
                     <br>
@@ -361,6 +413,34 @@
             closeBirthdayModal();
         }
     });
+</script>
+
+<script>
+(() => {
+  const toggle = document.getElementById('siteMenuToggle');
+  const drawer = document.getElementById('siteMenuDrawer');
+  const overlay = document.getElementById('siteMenuOverlay');
+  if (!toggle || !drawer || !overlay) return;
+  const openMenu = () => {
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close navigation menu');
+    drawer.classList.add('is-open');
+    overlay.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('site-menu-open');
+  };
+  const closeMenu = () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('site-menu-open');
+  };
+  toggle.addEventListener('click', () => toggle.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu());
+  overlay.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+})();
 </script>
 
 </html>
